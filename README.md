@@ -2,6 +2,19 @@
 
 Análise estatística e modelo de regressão para identificar quais características do lote, do manejo e da alimentação estão associadas à mortalidade de aves em uma integração avícola.
 
+## Visualizações principais
+
+<p align="center">
+  <img src="images/coeficientes_elastic_net.png" width="58%" alt="Maiores coeficientes do Elastic Net">
+  <img src="images/real_vs_previsto.png" width="40%" alt="Mortalidade real versus prevista">
+</p>
+
+*À esquerda, as variáveis com maior peso no modelo. Peso ao abate e ração total aparecem com sinais opostos e magnitudes parecidas porque são muito correlacionadas entre si. À direita, mortalidade real × prevista no teste: o modelo acompanha a tendência, mas subestima os lotes com mortalidade muito alta.*
+
+<p align="center"><img src="images/matriz_correlacao.png" width="70%" alt="Matriz de correlação"></p>
+
+*Matriz de correlação: os blocos de peso semanal, mortalidade parcial e ração mostram a multicolinearidade tratada na seleção de variáveis.*
+
 ## Contexto e objetivo
 
 A base reúne **5.813 lotes** e **40 variáveis**: características do galpão e do lote, evolução semanal do peso, mortalidade parcial por semana, consumo de ração por fase e variáveis categóricas como região, genética, origem e técnico responsável (já anonimizadas). A variável resposta é a **Mortalidade (%)** do lote.
@@ -37,16 +50,9 @@ Resultados **registrados na execução original**:
 | MAE (teste) | 1,50 ponto percentual |
 | Melhor l1_ratio | 1,0 (equivalente a Lasso) |
 
-<p align="center">
-  <img src="images/coeficientes_elastic_net.png" width="58%" alt="Maiores coeficientes do Elastic Net">
-  <img src="images/real_vs_previsto.png" width="40%" alt="Mortalidade real versus prevista">
-</p>
 
-*À esquerda, as variáveis com maior peso no modelo. Peso ao abate e ração total aparecem com sinais opostos e magnitudes parecidas porque são muito correlacionadas entre si. À direita, mortalidade real × prevista no teste: o modelo acompanha a tendência, mas subestima os lotes com mortalidade muito alta.*
 
-<p align="center"><img src="images/matriz_correlacao.png" width="70%" alt="Matriz de correlação"></p>
 
-*Matriz de correlação: os blocos de peso semanal, mortalidade parcial e ração mostram a multicolinearidade tratada na seleção de variáveis.*
 
 - O modelo explica cerca de **um terço** da variação da mortalidade. É um resultado modesto, e esperado: boa parte da mortalidade depende de fatores que não estão na base (sanidade, clima, eventos no lote).
 - O valor do projeto está na **interpretação dos fatores**: peso ao abate e consumo total de ração foram os coeficientes de maior magnitude, seguidos por duração do lote, sazonalidade (mês e trimestre de alojamento) e algumas origens, tipos de instalação e regiões.
